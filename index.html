@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio – Neliswa Makhoba</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Novus:wght@300;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+    /* =========================
+       GLOBAL RESET & BASE
+    ========================== */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Novus', sans-serif;
+      background-color: #fff;
+      color: #707070;
+      line-height: 1.6;
+    }
+    h1, h2, h3 { font-weight: 700; color: #313131; }
+    section { width: 100%; padding: 6rem 5%; }
+
+    /* =========================
+       GRID ALIGNMENT GUIDES
+    ========================== */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 50%;
+      width: 1200px;
+      height: 100%;
+      transform: translateX(-50%);
+      background-image:
+        linear-gradient(to right, rgba(0,0,0,0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0,0,0,0.05) 1px, transparent 1px);
+      background-size: 100px 100px;
+      pointer-events: none;
+      z-index: -1; /* grid behind content */
+    }
+
+    /* =========================
+       SECTION 1: ABOUT ME
+    ========================== */
+    #about header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 3rem;
+    }
+    #about h1 { font-size: 2.5rem; }
+    #about h2 { font-size: 2rem; font-weight: 300; }
+
+    .about-content {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3rem;
+      align-items: flex-start;
+    }
+    .profile-image {
+      flex: 1 1 40%;
+      aspect-ratio: 1 / 1;
+      border-radius: 29px;
+      overflow: hidden;
+      background-color: #313131;
+      min-width: 280px;
+    }
+    .profile-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top; /* top edge priority */
+    }
+    .about-text {
+      flex: 1 1 50%;
+      min-width: 280px;
+    }
+    .about-text h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .about-text p {
+      font-size: 1rem;
+      max-width: 600px;
+    }
+
+    /* =========================
+       SECTION 2: MEASUREMENTS
+    ========================== */
+    #measurements { text-align: center; }
+
+    .carousel-wrapper {
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 3rem;
+    }
+    .carousel-track {
+      display: flex;
+      gap: 2rem;
+      transition: transform 0.4s ease;
+      will-change: transform;
+    }
+    .carousel-track .card {
+      width: 20vw;                 /* 20% of screen width */
+      height: calc(20vw * 1.66);   /* 3:5 ratio */
+      border-radius: 29px;
+      background-color: #313131;
+      overflow: hidden;
+      flex: 0 0 auto;
+    }
+    .carousel-track .card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top; /* top edge priority */
+    }
+    .carousel-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #313131;
+      color: #fff;
+      border: none;
+      font-size: 2rem;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      z-index: 10;
+    }
+    .carousel-arrow.left { left: 10px; }
+    .carousel-arrow.right { right: 10px; }
+
+    .measurement-details {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .measurement-details p {
+      flex: 1 1 28%;
+      font-size: 1rem;
+      background: #f9f9f9;
+      padding: 1rem;
+      border-radius: 8px;
+    }
+
+    /* =========================
+       SECTION 3: EXTRA INFO + SOCIALS
+    ========================== */
+    #extra-info { text-align: center; }
+
+    .extra-text {
+      max-width: 900px;
+      margin: 0 auto 3rem auto;
+    }
+    .extra-text p {
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+    .social-icon {
+      display: inline-block;
+      width: 57px;
+      height: 57px;
+      border-radius: 50%;
+      background-color: #303030;
+      color: #fff;
+      text-align: center;
+      line-height: 57px;
+      text-decoration: none;
+      font-size: 1.4rem;
+    }
+
+    .download {
+      text-align: center;
+    }
+    .download a {
+      display: inline-block;
+      padding: 1rem 2.5rem;
+      border-radius: 29px;
+      background-color: #313131;
+      color: #fff;
+      text-decoration: none;
+      font-size: 1.1rem;
+      transition: background 0.3s ease;
+    }
+    .download a:hover {
+      background-color: #505050;
+    }
+
+    /* =========================
+       RESPONSIVE BEHAVIOR
+    ========================== */
+    @media (max-width: 1200px) {
+      #about header {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+      }
+      .about-content {
+        flex-direction: column;
+        align-items: center;
+      }
+      .about-text p {
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .carousel-track {
+        gap: 1rem;
+      }
+      .carousel-track .card {
+        width: 80vw;
+        height: calc(80vw * 1.66);
+      }
+      .measurement-details p {
+        flex: 1 1 100%;
+      }
+      .social-links {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SECTION 1: ABOUT ME -->
+  <section id="about">
+    <header>
+      <h1>NELISWA MAKHOBA</h1>
+      <h2>PORTFOLIO</h2>
+    </header>
+    <div class="about-content">
+      <div class="profile-image">
+        <img src="assets/IMG_9848-min.jpg" alt="Profile Image" />
+      </div>
+      <div class="about-text">
+        <h3>ABOUT ME</h3>
+        <p>
+          This section is the model’s about and explains a bit more about who they are.
+          Placeholder text repeated for structure. Replace with actual content later.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: MEASUREMENTS -->
+  <section id="measurements">
+    <div class="carousel-wrapper">
+      <button class="carousel-arrow left">&#10094;</button>
+      <div class="carousel-track">
+        <div class="card"><img src="assets/IMG_9849-min.jpg" alt="Image 1" /></div>
+        <div class="card"><img src="assets/IMG_9850-min.jpg" alt="Image 2" /></div>
+        <div class="card"><img src="assets/IMG_9851-min.jpg" alt="Image 3" /></div>
+        <div class="card"><img src="assets/IMG_9853-min.jpg" alt="Image 4" /></div>
+        <div class="card"><img src="assets/IMG_9856-min.jpg" alt="Image 5" /></div>
+        <div class="card"><img src="assets/IMG_9858-min.jpg" alt="Image 6" /></div>
+        <div class="card"><img src="assets/IMG_9863-min.jpg" alt="Image 7" /></div>
+        <div class="card"><img src="assets/IMG_9865-min.jpg" alt="Image 8" /></div>
+        <div class="card"><img src="assets/IMG_9866-min.jpg" alt="Image 9" /></div>
+      </div>
+      <button class="carousel-arrow right">&#10095;</button>
+    </div>
+
+    <div class="measurement-details">
+      <p><strong>Height:</strong> 173cm (5'8)</p>
+      <p><strong>Bust:</strong> 86cm (34")</p>
+      <p><strong>Waist:</strong> 69cm (27")</p>
+      <p><strong>Hips:</strong> 109cm (43")</p>
+      <p><strong>Dress Size:</strong> 8–10</p>
+      <p><strong>Shoe:</strong> UK7 (Heels), UK6 (Sneakers)</p>
+    </div>
+  </section>
+
+  <!-- SECTION 3: EXTRA INFO + SOCIALS -->
+  <section id="extra-info">
+    <div class="extra-text">
+      <p>
+        This is an extra space for text and any other relevant information such as
+        model achievements, skills, and prospects. Replace with actual content later.
+      </p>
+    </div>
+    <div class="social-links">
+      <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+      <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+      <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+    </div>
+    <div class="download">
+      <a href="assets/portfolio.pdf" download>Download Portfolio</a>
+    </div>
+  </section>
+
+  <!-- JS: Carousel Scroll Logic -->
+  <script>
+    const track = document.querySelector('.carousel-track');
+    const leftArrow = document.querySelector('.carousel-arrow.left');
+    const rightArrow = document.querySelector('.carousel-arrow.right');
+
+    let scrollAmount = 0;
+    const scrollStep = 300;
+
+    function updateScroll(direction) {
+      const maxScroll = track.scrollWidth - track.clientWidth;
+      scrollAmount += direction * scrollStep;
+      scrollAmount = Math.max(0, Math.min(scrollAmount, maxScroll));
+      track.style.transform = `translateX(-${scrollAmount}px)`;
+    }
+
+    leftArrow.addEventListener('click', () => updateScroll(-1));
+    rightArrow.addEventListener('click', () => updateScroll(1));
+  </script>
+
+</body>
+</html>
